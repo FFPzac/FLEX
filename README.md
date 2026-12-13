@@ -1,36 +1,52 @@
 # Start / Sit
 
-A free, no-login web app for **Sleeper** fantasy football. Enter your Sleeper username, pick a league, select the players you're deciding between, and get a clean start/sit card you can save or send to your group chat.
+A free, no-login web app for Sleeper fantasy football. Enter your Sleeper username, pick a league, choose the players you're deciding between, and get a start/sit card you can save, share as an image, or send as a live link.
 
 **Open it:** https://ffpzac.github.io/Start-Sit/
 
-## What it shows
+## What's on the card
 
-- **Player options**, ranked by this week's projected points, scored with your league's own settings (PPR, half PPR, TE premium and so on)
-- **Each player's matchup**: kickoff day and time, opponent, and that defense's season rank against the position (red = tough, green = easy)
-- **Kickoff weather** for outdoor games: temperature, wind, and chance of rain or snow; dome games show "Indoors"
-- **Choose X**: how many lineup spots you're filling (e.g. RB ×1, FLEX ×1), set automatically or edited by hand
-- **Team projections** (optional): your projected total vs. your opponent's, plus the league median
-- **Full team** (optional): your whole roster with matchups and projections
+- **Projected points** for each player, scored with your league's own settings (PPR, half PPR or standard, TE premium and pass TD points included)
+- **Matchup and kickoff** for each player, with the opposing defense color-coded by how many fantasy points it allows to that position
+- **Kickoff weather** for outdoor games: temperature, wind and chance of rain or snow
+- **Positions to fill**, filled in from your lineup and editable
+- **Team projections** (optional): your projected total against your opponent's and the league median
+- **Full team** (optional): your whole starting lineup and bench
 
-Save the card as an image or share it straight to Messages. Edit buttons and switches are left out of the image.
+## Season stats
+
+Tap any QB, RB, WR or TE on the card to open a week-by-week table of their season so far. Each row shows the opponent (colored by how tough that defense is), the fantasy points they scored in your league's scoring, and their stats:
+
+- **QB:** passing attempts, completions, yards, TDs and INTs, then rushing attempts, yards and TDs
+- **RB:** rushing attempts, yards and TDs, then targets, catches, receiving yards and TDs
+- **WR / TE:** targets, catches, receiving yards and TDs, then rushing attempts, yards and TDs
+
+Bye weeks and games a player missed get their own rows. Tap the player again to close the table. Any tables you have open when you save or share the image are included in it.
+
+## Sharing
+
+- **Image:** the download and share buttons save the card as a picture, without the edit button or switches.
+- **Live link:** the link button gives you a short link to your card. Whoever opens it sees the same players, positions and sections, but with up-to-date projections, weather and matchups, and they can tap players for season stats. They don't need a Sleeper account. Links expire once that week's games are over. Links made in the iPhone app open here too.
 
 ## How to use it
 
-1. Open the link on your phone or computer.
-2. Enter your Sleeper username. No password needed; it only reads public league data.
-3. Pick a league, tap the players you're choosing between, and tap **Compare**.
-4. On iPhone: Safari › Share › **Add to Home Screen** to use it like an app.
+1. Open the link and enter your Sleeper username (no password needed).
+2. Pick a league.
+3. Tap the players you're choosing between, then tap **Compare**.
+4. Save or share the image, or tap the link button to send a live link.
 
-## Where the data comes from
+On iPhone, you can tap Share → **Add to Home Screen** to keep it like an app.
 
-- **Sleeper API**: leagues, rosters, matchups, projections and stats
-- **ESPN scoreboard**: kickoff times and venues
-- **Open-Meteo**: weather forecasts
+## Data sources
 
-Everything runs in your browser. There's no account, server or tracking, and nothing you enter is stored anywhere but your own device.
+- [Sleeper API](https://docs.sleeper.com/) for leagues, rosters, projections and weekly stats
+- ESPN's public scoreboard for kickoff times and venues
+- [National Weather Service](https://www.weather.gov/documentation/services-web-api) and [Open-Meteo](https://open-meteo.com/) for weather
 
-## Notes
+## Privacy
 
-- Projections and defense ranks use Sleeper's public (partly unofficial) endpoints, so they can change or break if Sleeper changes them.
-- Not affiliated with or endorsed by Sleeper, ESPN or the NFL.
+Everything runs in your browser. There's no account, no server and no tracking. Your username and display settings are remembered only in your own browser. A shared link contains just the league, team, week and players on the card.
+
+## Caveats
+
+This relies on some of Sleeper's unofficial public endpoints (projections, stats and schedule), which could change or stop working without notice. It isn't affiliated with Sleeper, ESPN or the NFL.
