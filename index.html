@@ -665,10 +665,10 @@ function renderFinal() {
 
   const nav = st.shared
     ? `<div class="nav"><span style="width:44px"></span><h1>Week ${w.week}</h1>
-        <div class="pill"><button id="dl" aria-label="Download image">${ICON.save}</button><button id="sh" aria-label="Share image">${ICON.share}</button></div></div>
+        <div class="pill"><button id="sh" aria-label="Share or save image">${ICON.share}</button></div></div>
        <p class="sub" style="text-align:center;font-size:12px;margin:-4px 0 10px">Shared by ${esc(w.teamName(w.myId))} · live data</p>`
     : `<div class="nav"><button class="round" id="b" aria-label="Back">${ICON.back}</button><h1>Week ${w.week}</h1>
-        <div class="pill"><button id="lk" aria-label="Share a link">${ICON.link}</button><button id="dl" aria-label="Download image">${ICON.save}</button><button id="sh" aria-label="Share image">${ICON.share}</button></div></div>`;
+        <div class="pill"><button id="lk" aria-label="Share a link">${ICON.link}</button><button id="sh" aria-label="Share or save image">${ICON.share}</button></div></div>`;
   app.innerHTML = `${nav}
   <div id="card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
@@ -696,7 +696,6 @@ function renderFinal() {
     if (i.dataset.t === 'team') { st.showTeam = i.checked; store.set('showTeam', i.checked); } else { st.showFull = i.checked; store.set('showFull', i.checked); }
     const y = scrollY; renderFinal(); scrollTo(0, y);
   });
-  app.querySelector('#dl').onclick = () => exportCard(false);
   app.querySelector('#sh').onclick = () => exportCard(true);
   loadInsights();
 }
@@ -890,7 +889,7 @@ async function exportCard(share) {
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    toast(share ? 'Sharing not available here — image downloaded' : 'Image downloaded');
+    toast('Image downloaded');
   } catch (e) { console.error(e); toast("Couldn't create the image"); }
   finally { busy(false); }
 }
