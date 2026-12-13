@@ -6,11 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#151925">
-<title>Start / Sit</title>
-<meta property="og:title" content="Start / Sit">
+<title>FLEX</title>
+<meta property="og:title" content="FLEX">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ffpzac.github.io/Start-Sit/">
-<meta property="og:image" content="https://ffpzac.github.io/Start-Sit/preview.png">
+<meta property="og:url" content="https://ffpzac.github.io/FLEX/">
+<meta property="og:image" content="https://ffpzac.github.io/FLEX/preview.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
 <meta name="twitter:card" content="summary">
@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .err{color:var(--bad);font-size:14px;text-align:center;min-height:20px}
 /* username */
-.hero{min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.hero{position:relative;min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:28px}
 .logo{width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;margin:0 auto}
 .hero h2{font-size:34px;font-weight:800;margin:10px 0 4px;text-align:center}
 .hero p{color:var(--muted);text-align:center;margin:0}
@@ -135,6 +135,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .slogmsg{font-size:11px;font-weight:600;color:var(--muted);padding:2px 0 10px}
 .linkbox{font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--faint);word-break:break-all;background:var(--card);border-radius:10px;padding:10px 12px;user-select:all}
 .xbtn{width:36px;height:36px;border:0;border-radius:18px;background:var(--raised);color:var(--muted);display:flex;align-items:center;justify-content:center;flex:none}
+.helpbtn{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--muted)}
+.helpbtn::before{content:"";position:absolute;width:36px;height:36px;border-radius:18px;background:var(--card);z-index:-1}
+.helpbtn{z-index:0}
+.hstep{display:flex;gap:12px;align-items:flex-start}
+.hstep i{width:30px;height:30px;border-radius:15px;background:rgba(0,210,190,.14);color:var(--accent);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;flex:none}
+.hstep p{margin:5px 0 0;font-size:15px;font-weight:500}
 .ghost{height:44px;width:100%;border:0;background:none;color:var(--accent);font-size:15px;font-weight:700}
 .notice{min-height:calc(100vh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
 .notice h2{margin:6px 0 0;font-size:20px}
@@ -144,7 +150,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><p style="color:#A3ABBD;text-align:center;margin-top:40vh">Loading Start / Sit…</p></div>
+<div class="wrap" id="app"><p style="color:#A3ABBD;text-align:center;margin-top:40vh">Loading FLEX…</p></div>
 <div id="layer"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
@@ -188,6 +194,7 @@ const ICON = {
   share: '<svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 12V2M5 6l4-4 4 4M4 10v6h10v-6" stroke="#00D2BE" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   ball: '<svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><ellipse cx="20" cy="14" rx="18" ry="11.5" transform="rotate(-20 20 14)" fill="#fff"/><path d="M13 14h14M16 11v6M20 11v6M24 11v6" stroke="#7B61FF" stroke-width="2" stroke-linecap="round" transform="rotate(-20 20 14)"/></svg>',
   link: '<svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M7.5 10.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-1 1M10.5 7.5a3 3 0 0 0-4.2 0L3.7 10.1a3 3 0 0 0 4.2 4.2l1-1" stroke="#00D2BE" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  flex: '<svg width="92" height="75" viewBox="12 19 76 62" aria-hidden="true"><rect x="15" y="22" width="70" height="23" rx="7" fill="#00D2BE" fill-opacity="0.16" stroke="#00D2BE" stroke-width="2"/><circle cx="25" cy="33.5" r="6.5" fill="#3B4459"/><rect x="36" y="28" width="27" height="4.6" rx="2.3" fill="#fff"/><rect x="36" y="35.5" width="18" height="3.6" rx="1.8" fill="#8F98AB"/><circle cx="76" cy="33.5" r="6" fill="#00D2BE"/><path d="M73 33.5l2.2 2.3 4-4.4" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="53" width="74" height="27" rx="7.5" fill="#2C3344"/><circle cx="25" cy="66.5" r="6.5" fill="#3B4459"/><rect x="36" y="61" width="27" height="4.6" rx="2.3" fill="#6B7388"/><rect x="36" y="68.5" width="18" height="3.6" rx="1.8" fill="#4C556A"/><circle cx="76" cy="66.5" r="5.2" fill="none" stroke="#6B7388" stroke-width="1.6"/></svg>',
   tick: '<svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1.5 5 4.5 8 10.5 1.5" stroke="#10131C" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const WX_ICON = {
@@ -505,13 +512,15 @@ function render() {
 
 function renderUser(err = '') {
   app.innerHTML = `<form class="hero" id="f">
-    <div><div class="logo">${ICON.ball}</div><h2>Start / Sit</h2><p>Compare your players' matchups and<br>share the call with your league.</p></div>
+    <button type="button" class="helpbtn" id="hp" aria-label="How FLEX works">?</button>
+    <div><h2 style="margin-bottom:12px">FLEX</h2><div style="display:flex;justify-content:center">${ICON.flex}</div></div>
     <div class="stack"><label class="sec" for="u">SLEEPER USERNAME</label>
       <div class="field"><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="username"></div></div>
     <button class="primary" id="go">Continue</button><div class="err" id="e"></div></form>`;
   const u = app.querySelector('#u'), b = app.querySelector('#go');
   u.value = store.get('username', ''); b.disabled = !u.value.trim();
   app.querySelector('#e').textContent = err;
+  app.querySelector('#hp').onclick = openHelp;
   u.addEventListener('input', () => b.disabled = !u.value.trim());
   app.querySelector('#f').addEventListener('submit', async ev => {
     ev.preventDefault(); const name = u.value.trim(); if (!name) return;
@@ -682,7 +691,7 @@ function renderFinal() {
     ${st.shared && !st.showFull ? '' : `<div class="stack${st.showFull ? '' : ' no-export'}">${toggle('full', 'FULL TEAM', st.showFull)}${st.showFull ? full : ''}</div>`}
     <div class="foot">(Rank): opponent's fantasy pts allowed per game to that position this season (1st = fewest allowed).<br>
       <span style="display:flex;justify-content:space-between"><span>Projections via Sleeper · Weather via Open-Meteo</span><span>${stamp}</span></span></div>
-  </div>${st.shared ? '<button class="ghost" id="own" style="margin-top:8px">Make your own start / sit</button>' : ''}`;
+  </div>${st.shared ? '<button class="ghost" id="own" style="margin-top:8px">Make your own FLEX</button>' : ''}`;
   app.querySelector('#b')?.addEventListener('click', () => go('roster'));
   app.querySelector('#ed')?.addEventListener('click', openEditor);
   app.querySelector('#lk')?.addEventListener('click', openLinkSheet);
@@ -738,8 +747,24 @@ function loadInsights() {
   }
 }
 
+function openHelp() {
+  const steps = ['Enter your Sleeper username. No password needed.',
+    'Pick a league, then tap the players you\'re deciding between and tap Compare.',
+    'See each player\'s projection in your league\'s scoring, their matchup and the game-time weather. Tap a player for their season stats.',
+    'Share the card as an image, or send a live link your friends can open.'];
+  layer.innerHTML = `<div class="scrim" id="sc"><div class="sheet" role="dialog" aria-modal="true" aria-label="How FLEX works">
+    <span class="grab"></span>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><b style="font-size:19px">How FLEX works</b>
+      <button class="xbtn" id="x" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    ${steps.map((t, i) => `<div class="hstep"><i>${i + 1}</i><p>${t}</p></div>`).join('')}
+  </div></div>`;
+  const close = () => { layer.innerHTML = ''; };
+  layer.querySelector('#x').onclick = close;
+  layer.querySelector('#sc').onclick = e => { if (e.target.id === 'sc') close(); };
+}
+
 // ───────────────────────── share links (same format the iPhone app makes)
-const APP_URL = 'https://ffpzac.github.io/Start-Sit/';
+const APP_URL = 'https://ffpzac.github.io/FLEX/';
 const b64url = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64url = str => { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '=';
   return decodeURIComponent(escape(atob(str))); };
@@ -801,8 +826,8 @@ function renderNotice() {
   const n = st.notice || {};
   app.innerHTML = n.loading
     ? `<div class="notice" role="status"><span class="spin"></span><p>Loading the latest numbers…</p></div>`
-    : `<div class="notice"><div class="logo">${ICON.ball}</div><h2>${esc(n.title)}</h2><p>${esc(n.detail)}</p>
-        <button class="primary" id="own" style="margin-top:14px;max-width:320px">Make your own start / sit</button></div>`;
+    : `<div class="notice">${ICON.flex}<h2>${esc(n.title)}</h2><p>${esc(n.detail)}</p>
+        <button class="primary" id="own" style="margin-top:14px;max-width:320px">Make your own FLEX</button></div>`;
   app.querySelector('#own')?.addEventListener('click', leaveShared);
 }
 function leaveShared() {
@@ -864,6 +889,36 @@ async function inlineImages(root) {
   }));
 }
 
+// The strip along the bottom of exported images: "made with" the app, and its web address.
+async function drawBrand(g, width, y, h) {
+  const k = 3, cy = y + h / 2, side = 16 * k;   // match the card's own scale and side margin
+  g.fillStyle = '#0B0E15'; g.fillRect(0, y, width, h);
+  g.fillStyle = 'rgba(255,255,255,0.07)'; g.fillRect(0, y, width, k);
+  let icon = null;
+  try {
+    const blob = await (await fetch('preview.png?export=1', { cache: 'no-store' })).blob();
+    icon = new Image(); icon.src = URL.createObjectURL(blob); await icon.decode();
+  } catch { icon = null; }
+  const face = 'ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif';
+  const spacing = v => { if ('letterSpacing' in g) g.letterSpacing = v; };
+  g.textBaseline = 'middle';
+  // left: made with [icon] FLEX
+  let x = side;
+  g.font = `600 ${11 * k}px ${face}`; g.fillStyle = '#A3ABBD'; spacing('0px');
+  g.fillText('made with', x, cy + k); x += g.measureText('made with').width + 6 * k;
+  if (icon) {
+    const size = 20 * k;
+    g.save(); g.beginPath(); g.roundRect(x, cy - size / 2, size, size, 5 * k); g.clip();
+    g.drawImage(icon, x, cy - size / 2, size, size); g.restore();
+    URL.revokeObjectURL(icon.src); x += size + 6 * k;
+  }
+  g.font = `800 ${13 * k}px ${face}`; g.fillStyle = '#FFFFFF'; spacing(`${0.8 * k}px`);
+  g.fillText('FLEX', x, cy + k);
+  // right: the web address
+  g.font = `600 ${11 * k}px ${face}`; g.fillStyle = '#A3ABBD'; spacing('0px');
+  g.textAlign = 'right'; g.fillText('https://ffpzac.github.io/FLEX/', width - side, cy + k); g.textAlign = 'left';
+}
+
 async function exportCard(share) {
   if (!window.html2canvas) { toast("Image tools didn't load"); return; }
   busy(true);
@@ -873,13 +928,14 @@ async function exportCard(share) {
     const shot = await html2canvas(el, { backgroundColor: '#151925', scale: 3, useCORS: true, logging: false,
       ignoreElements: n => n.classList?.contains('no-export') });
     // Add a border around the finished image (drawing it at the card's own width keeps the layout identical).
-    const pad = 22 * 3, top = 28 * 3;
+    const pad = 22 * 3, top = 28 * 3, band = 40 * 3;
     const canvas = document.createElement('canvas');
-    canvas.width = shot.width + pad * 2; canvas.height = shot.height + top + pad;
+    canvas.width = shot.width + pad * 2; canvas.height = shot.height + top + pad + band;
     const g = canvas.getContext('2d'), grad = g.createLinearGradient(0, 0, 0, canvas.height);
     grad.addColorStop(0, '#151925'); grad.addColorStop(1, '#10131C');
     g.fillStyle = grad; g.fillRect(0, 0, canvas.width, canvas.height);
     g.drawImage(shot, pad, top);
+    await drawBrand(g, canvas.width, canvas.height - band, band);
     const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
     const file = new File([blob], `start-sit-week-${st.week.week}.png`, { type: 'image/png' });
     if (share && navigator.canShare?.({ files: [file] })) {
