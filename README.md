@@ -1,8 +1,8 @@
-# Start / Sit
+# FLEX
 
 A free, no-login web app for Sleeper fantasy football. Enter your Sleeper username, pick a league, choose the players you're deciding between, and get a start/sit card you can save, share as an image, or send as a live link.
 
-**Open it:** https://ffpzac.github.io/Start-Sit/
+**Open it:** https://ffpzac.github.io/FLEX/
 
 ## What's on the card
 
