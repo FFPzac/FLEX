@@ -126,7 +126,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .slog td,.slog th{height:19px;padding:0;text-align:center;white-space:nowrap;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
 .slog .g{border:0;background:none}
 .slog .gt th{height:15px;font-size:8px;font-weight:800;letter-spacing:.6px;color:rgba(255,255,255,.85);background:#3B4459}
-.slog .gt th.g{background:none}
+.slog .gt th.g,.slog .cl th.g{background:none}
 .slog .cl th{height:16px;font-size:8px;font-weight:800;color:var(--muted);background:#313A4D}
 .slog tbody tr:nth-child(even) td:not(.g){background:rgba(255,255,255,.03)}
 .slog .z{color:var(--faint)}
@@ -134,6 +134,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .slog .note{color:var(--faint);font-weight:700}
 .slogmsg{font-size:11px;font-weight:600;color:var(--muted);padding:2px 0 10px}
 .linkbox{font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--faint);word-break:break-all;background:var(--card);border-radius:10px;padding:10px 12px;user-select:all}
+.xbtn{width:36px;height:36px;border:0;border-radius:18px;background:var(--raised);color:var(--muted);display:flex;align-items:center;justify-content:center;flex:none}
 .ghost{height:44px;width:100%;border:0;background:none;color:var(--accent);font-size:15px;font-weight:700}
 .notice{min-height:calc(100vh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
 .notice h2{margin:6px 0 0;font-size:20px}
@@ -762,13 +763,15 @@ function openLinkSheet() {
   const url = cardLink(), wk = st.week.week;
   layer.innerHTML = `<div class="scrim" id="sc"><div class="sheet" role="dialog" aria-modal="true" aria-label="Share a link">
     <span class="grab"></span>
-    <b style="font-size:19px">Share a link</b>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><b style="font-size:19px">Share a link</b>
+      <button class="xbtn" id="x" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <p class="sub" style="margin:0">Friends see this card with live projections, weather and matchups, and can tap a player for their season stats. The link expires after Week ${wk}.</p>
     <div class="linkbox">${esc(url)}</div>
     <button class="primary" id="send">${navigator.share ? 'Send link' : 'Copy link'}</button>
     <button class="ghost" id="prev">Preview what they'll see</button></div></div>`;
   const close = () => { layer.innerHTML = ''; };
   layer.querySelector('#sc').onclick = e => { if (e.target.id === 'sc') close(); };
+  layer.querySelector('#x').onclick = close;
   layer.querySelector('#prev').onclick = () => { window.open(url, '_blank', 'noopener'); };
   layer.querySelector('#send').onclick = async () => {
     if (navigator.share) { try { await navigator.share({ url }); } catch {} return; }
